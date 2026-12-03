@@ -7,3 +7,14 @@ vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
 vim.opt.mouse = ""
+
+local osc52 = require("vim.ui.clipboard.osc52")
+local function paste()
+  return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+end
+vim.g.clipboard = {
+  name = "OSC 52 (write-only)",
+  copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+  paste = { ["+"] = paste, ["*"] = paste }, -- paste from the local register, not the host clipboard
+}
+vim.opt.clipboard = "unnamedplus"
