@@ -9,7 +9,11 @@ vim.keymap.set("n", "<leader>e", ":Lexplore<cr>", { silent = true })
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "netrw",
 	callback = function()
-		vim.keymap.set("n", "%", function()
+        -- netrw maps <C-l> to refresh; restore window navigation
+        vim.schedule(function()
+            vim.keymap.set("n", "<C-l>", "<C-w>l", { buffer = true, silent = true, remap = false })
+        end)
+        vim.keymap.set("n", "%", function()
 			local fname = vim.fn.input("Enter filename: ")
 			if fname == "" then
 				return
