@@ -13,4 +13,4 @@ vim.o.cmdheight = 0
 
 vim.o.wrap = false
 
-vim.o.clipboard = "unnamedplus"
+vim.o.clipboard = "unnamed,unnamedplus"
