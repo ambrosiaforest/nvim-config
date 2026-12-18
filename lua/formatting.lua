@@ -23,6 +23,10 @@ local function rustfmt(bufname)
     return { "rustfmt", "--edition", "2021", "--emit", "stdout" }
 end
 
+local function shfmt(bufname)
+    return { "shfmt", "-i", "4", "--filename", bufname }
+end
+
 -- filetype -> function(bufname) returning a command list (stdin -> stdout)
 M.formatters = {
     lua = function()
@@ -31,6 +35,8 @@ M.formatters = {
     c = clang_format,
     cpp = clang_format,
     rust = rustfmt,
+    sh = shfmt,
+    bash = shfmt,
     javascript = prettier,
     typescript = prettier,
     typescriptreact = prettier,
